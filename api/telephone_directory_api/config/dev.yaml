@@ -1,0 +1,18 @@
+env: "dev"
+
+storage:
+  host: "postgres"
+  port: "5432"
+  user: "phoneAdmin"
+  password: "phoneP@ssw0rd"
+  db: "phone_directory"
+  sslmode: "disable"
+
+http_server:
+  address: ":8080"
+  timeout: 4s
+  idle_timeout: 60s
+
+jwt:
+  access_token_ttl: 15m
+  refresh_token_ttl: 168h

@@ -1,0 +1,15 @@
+env: "local"
+storage:
+  host: "localhost"
+  port: "5432"
+  user: "phone_admin"
+  password: "phoneP@ssw0rd"
+  db: "phone_directory"
+http_server:
+  address: "localhost:8080"
+  timeout: 4s
+  idle_timeout: 60s
+jwt:
+  secret: "your-super-secret-key-min-32-chars-long!"
+  access_token_ttl: 15m
+  refresh_token_ttl: 168h

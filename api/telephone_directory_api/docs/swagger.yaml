@@ -1,0 +1,2919 @@
+basePath: /api
+definitions:
+  dto.AssignRoleRequest:
+    properties:
+      role_id:
+        type: integer
+      user_id:
+        type: integer
+    required:
+    - role_id
+    - user_id
+    type: object
+  dto.CreateDepartmentRequest:
+    properties:
+      name:
+        maxLength: 50
+        type: string
+      parent_department_id:
+        type: integer
+    required:
+    - name
+    type: object
+  dto.CreateEmployeeRequest:
+    properties:
+      address:
+        type: string
+      comment:
+        type: string
+      department_id:
+        type: integer
+      email:
+        type: string
+      full_name:
+        type: string
+      manager_id:
+        type: integer
+      phones:
+        items:
+          type: string
+        type: array
+      position_ids:
+        items:
+          type: integer
+        type: array
+    required:
+    - address
+    - email
+    - full_name
+    type: object
+  dto.CreatePhoneRequest:
+    properties:
+      employee_id:
+        type: integer
+      phone_number:
+        maxLength: 20
+        minLength: 3
+        type: string
+    required:
+    - employee_id
+    - phone_number
+    type: object
+  dto.CreatePositionRequest:
+    properties:
+      name:
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      end_date_of_access:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      role_ids:
+        items:
+          type: integer
+        type: array
+    required:
+    - email
+    - end_date_of_access
+    - password
+    type: object
+  dto.DepartmentDTO:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  dto.DepartmentFlatDTO:
+    properties:
+      id:
+        type: integer
+      level:
+        type: integer
+      name:
+        type: string
+      parent_department_id:
+        type: integer
+    type: object
+  dto.DepartmentResponse:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      parent:
+        $ref: '#/definitions/dto.DepartmentDTO'
+    type: object
+  dto.EmployeeFullDTO:
+    properties:
+      address:
+        type: string
+      comment:
+        type: string
+      department_id:
+        type: integer
+      email:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: integer
+      manager_id:
+        type: integer
+      phones:
+        items:
+          $ref: '#/definitions/dto.PhoneDTO'
+        type: array
+      positions:
+        items:
+          $ref: '#/definitions/dto.PositionDTO'
+        type: array
+    type: object
+  dto.EmployeeResponse:
+    properties:
+      address:
+        type: string
+      comment:
+        type: string
+      department_id:
+        type: integer
+      email:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: integer
+      manager_id:
+        type: integer
+      phone_ids:
+        items:
+          type: integer
+        type: array
+      position_ids:
+        items:
+          type: integer
+        type: array
+    type: object
+  dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  dto.LoginResponse:
+    properties:
+      access_token:
+        type: string
+      expires_at:
+        type: string
+      refresh_token:
+        type: string
+      token_type:
+        type: string
+    type: object
+  dto.OrganizationMeta:
+    properties:
+      generated_at:
+        type: string
+      root_department_id:
+        type: integer
+      total_departments:
+        type: integer
+      total_employees:
+        type: integer
+    type: object
+  dto.OrganizationTreeResponse:
+    properties:
+      departments:
+        items:
+          $ref: '#/definitions/dto.DepartmentFlatDTO'
+        type: array
+      employees:
+        items:
+          $ref: '#/definitions/dto.EmployeeFullDTO'
+        type: array
+      meta:
+        $ref: '#/definitions/dto.OrganizationMeta'
+    type: object
+  dto.PhoneDTO:
+    properties:
+      id:
+        type: integer
+      phone_number:
+        type: string
+    type: object
+  dto.PhoneResponse:
+    properties:
+      id:
+        type: integer
+      phone_number:
+        type: string
+    type: object
+  dto.PositionDTO:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  dto.PositionResponse:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  dto.RefreshRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  dto.RoleDTO:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  dto.ToggleStatusRequest:
+    properties:
+      active:
+        type: boolean
+    required:
+    - active
+    type: object
+  dto.UpdateDepartmentRequest:
+    properties:
+      name:
+        maxLength: 50
+        type: string
+      parent_department_id:
+        type: integer
+    type: object
+  dto.UpdateEmployeeRequest:
+    properties:
+      address:
+        maxLength: 100
+        minLength: 5
+        type: string
+      comment:
+        maxLength: 150
+        type: string
+      department_id:
+        type: integer
+      email:
+        type: string
+      full_name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      manager_id:
+        type: integer
+    type: object
+  dto.UpdatePhoneRequest:
+    properties:
+      phone_number:
+        maxLength: 20
+        minLength: 3
+        type: string
+    type: object
+  dto.UpdatePositionRequest:
+    properties:
+      name:
+        type: string
+    required:
+    - name
+    type: object
+  dto.UpdateUserRequest:
+    properties:
+      email:
+        type: string
+      end_date_of_access:
+        type: string
+      password:
+        minLength: 8
+        type: string
+    type: object
+  dto.UserResponse:
+    properties:
+      email:
+        type: string
+      end_date_of_access:
+        type: string
+      id:
+        type: integer
+      is_active:
+        type: boolean
+      roles:
+        items:
+          $ref: '#/definitions/dto.RoleDTO'
+        type: array
+    type: object
+  response.BaseResponse:
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/response.ErrorInfo'
+      meta:
+        $ref: '#/definitions/response.Meta'
+      success:
+        type: boolean
+      timestamp:
+        type: string
+    type: object
+  response.ErrorInfo:
+    properties:
+      code:
+        type: string
+      details: {}
+      message:
+        type: string
+    type: object
+  response.Meta:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Simple Phone Directory service.
+  title: Phone Directory API
+  version: "1.0"
+paths:
+  /api/admin/departments:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Department data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateDepartmentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Department created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.DepartmentResponse'
+              type: object
+        "400":
+          description: Invalid request format or malformed JSON
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing, expired or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions (ADMIN role required)
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: 'Parent department already has a child (code: parent_already_has_child)'
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "422":
+          description: Validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                details:
+                  additionalProperties:
+                    type: string
+                  type: object
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create new department
+      tags:
+      - departments
+  /api/admin/departments/:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Departments get successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.DepartmentResponse'
+                  type: array
+              type: object
+        "401":
+          description: Missing, expired or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Departaments not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get all departments
+      tags:
+      - departments
+  /api/admin/departments/{department_id}/employees:
+    get:
+      description: Returns list of employees working in specified department.
+      parameters:
+      - description: Department ID
+        in: path
+        name: department_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Employees retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.EmployeeResponse'
+                  type: array
+              type: object
+        "400":
+          description: Invalid department ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Department not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get employees by department
+      tags:
+      - employees
+  /api/admin/departments/{id}:
+    delete:
+      description: Deletes a department only if it has no employees and no children.
+      parameters:
+      - description: Department ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Department deleted successfully
+        "400":
+          description: Invalid department ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Department not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: 'Cannot delete: has employees or children'
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Delete department
+      tags:
+      - departments
+    get:
+      description: Returns department details with parent information.
+      parameters:
+      - description: Department ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Department found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.DepartmentResponse'
+              type: object
+        "400":
+          description: Invalid department ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Department not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get department by ID
+      tags:
+      - departments
+    put:
+      consumes:
+      - application/json
+      description: Partial update of department fields. Only provided fields will
+        be updated.
+      parameters:
+      - description: Department ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateDepartmentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Department updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.DepartmentResponse'
+              type: object
+        "400":
+          description: Invalid request format or validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Department or parent not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Name conflict or parent already has child
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update department
+      tags:
+      - departments
+  /api/admin/employees:
+    get:
+      description: Returns list of all employees.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Employees retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.EmployeeResponse'
+                  type: array
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get all employees
+      tags:
+      - employees
+    post:
+      consumes:
+      - application/json
+      description: Creates a new employee record. Requires ADMIN role and valid JWT
+        token.
+      parameters:
+      - description: Employee data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateEmployeeRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Employee created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.EmployeeResponse'
+              type: object
+        "400":
+          description: Invalid request format or validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Department not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Employee with this email already exists
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "422":
+          description: Validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                details:
+                  additionalProperties:
+                    type: string
+                  type: object
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create new employee
+      tags:
+      - employees
+  /api/admin/employees/{employee_id}/phones:
+    get:
+      description: Returns list of all phone numbers assigned to a specific employee.
+      parameters:
+      - description: Employee ID
+        in: path
+        name: employee_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Phones retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.PhoneResponse'
+                  type: array
+              type: object
+        "400":
+          description: Invalid employee ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Employee not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get all phones for employee
+      tags:
+      - phones
+  /api/admin/employees/{employee_id}/positions:
+    get:
+      description: Returns list of positions assigned to a specific employee.
+      parameters:
+      - description: Employee ID
+        in: path
+        name: employee_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Positions retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.PositionResponse'
+                  type: array
+              type: object
+        "400":
+          description: Invalid employee ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Employee not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get positions for employee
+      tags:
+      - positions
+  /api/admin/employees/{employee_id}/positions/{position_id}:
+    delete:
+      description: Removes a position assignment from a specific employee.
+      parameters:
+      - description: Employee ID
+        in: path
+        name: employee_id
+        required: true
+        type: integer
+      - description: Position ID
+        in: path
+        name: position_id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Position removed successfully
+        "400":
+          description: Invalid employee or position ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Assignment not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Remove position from employee
+      tags:
+      - positions
+    put:
+      description: Assigns a position to a specific employee. Requires ADMIN role.
+      parameters:
+      - description: Employee ID
+        in: path
+        name: employee_id
+        required: true
+        type: integer
+      - description: Position ID
+        in: path
+        name: position_id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Position assigned successfully
+        "400":
+          description: Invalid employee or position ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Employee or position not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Position already assigned to this employee
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Assign position to employee
+      tags:
+      - positions
+  /api/admin/employees/{id}:
+    delete:
+      description: Permanently removes employee record.
+      parameters:
+      - description: Employee ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Employee deleted successfully
+        "400":
+          description: Invalid employee ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Employee not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Delete employee
+      tags:
+      - employees
+    get:
+      description: Returns full employee details including department, positions,
+        and phones.
+      parameters:
+      - description: Employee ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Employee found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.EmployeeResponse'
+              type: object
+        "400":
+          description: Invalid employee ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Employee not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get employee by ID
+      tags:
+      - employees
+    put:
+      consumes:
+      - application/json
+      description: Partial update of employee fields. Only provided fields will be
+        updated.
+      parameters:
+      - description: Employee ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateEmployeeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Employee updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.EmployeeResponse'
+              type: object
+        "400":
+          description: Invalid request format or validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Employee or department not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Email already exists
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update employee
+      tags:
+      - employees
+  /api/admin/employees/search:
+    get:
+      description: Search employees by name or email using query parameters.
+      parameters:
+      - description: Search query (matches name or email)
+        in: query
+        name: query
+        type: string
+      - description: Filter by department ID
+        in: query
+        name: department_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search results
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.EmployeeResponse'
+                  type: array
+              type: object
+        "400":
+          description: Invalid query parameters
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Search employees
+      tags:
+      - employees
+  /api/admin/phones:
+    post:
+      consumes:
+      - application/json
+      description: Adds a new phone number for an employee. Requires ADMIN role and
+        valid JWT token.
+      parameters:
+      - description: Phone data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreatePhoneRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Phone added successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PhoneResponse'
+              type: object
+        "400":
+          description: Invalid request format or validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Employee not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Phone number already exists for this employee
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "422":
+          description: Validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                details:
+                  additionalProperties:
+                    type: string
+                  type: object
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Add phone to employee
+      tags:
+      - phones
+  /api/admin/phones/{id}:
+    delete:
+      description: Permanently removes a phone number.
+      parameters:
+      - description: Phone ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Phone deleted successfully
+        "400":
+          description: Invalid phone ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Phone not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Delete phone
+      tags:
+      - phones
+    get:
+      description: Returns phone details by ID.
+      parameters:
+      - description: Phone ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Phone found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PhoneResponse'
+              type: object
+        "400":
+          description: Invalid phone ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Phone not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get phone by ID
+      tags:
+      - phones
+    put:
+      consumes:
+      - application/json
+      description: Updates an existing phone number. Requires ADMIN role and valid
+        JWT token.
+      parameters:
+      - description: Phone ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: New phone number
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdatePhoneRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Phone updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PhoneResponse'
+              type: object
+        "400":
+          description: Invalid request format or validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Phone not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Phone number already exists
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update phone number
+      tags:
+      - phones
+  /api/admin/positions:
+    get:
+      description: Returns list of all available positions.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Positions retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.PositionResponse'
+                  type: array
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get all positions
+      tags:
+      - positions
+    post:
+      consumes:
+      - application/json
+      description: Creates a new position (job title). Requires ADMIN role and valid
+        JWT token.
+      parameters:
+      - description: Position data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreatePositionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Position created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PositionResponse'
+              type: object
+        "400":
+          description: Invalid request format or validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Position with this name already exists
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "422":
+          description: Validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                details:
+                  additionalProperties:
+                    type: string
+                  type: object
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create new position
+      tags:
+      - positions
+  /api/admin/positions/{id}:
+    delete:
+      description: Permanently removes a position. Fails if position is assigned to
+        any employee.
+      parameters:
+      - description: Position ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Position deleted successfully
+        "400":
+          description: Invalid position ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Position not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: 'Cannot delete: position is assigned to employees'
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Delete position
+      tags:
+      - positions
+    get:
+      description: Returns position details by ID.
+      parameters:
+      - description: Position ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Position found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PositionResponse'
+              type: object
+        "400":
+          description: Invalid position ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Position not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get position by ID
+      tags:
+      - positions
+    put:
+      consumes:
+      - application/json
+      description: Updates position name. Requires ADMIN role and valid JWT token.
+      parameters:
+      - description: Position ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: New position name
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdatePositionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Position updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PositionResponse'
+              type: object
+        "400":
+          description: Invalid request format or validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Position not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Position with this name already exists
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update position
+      tags:
+      - positions
+  /api/admin/users:
+    get:
+      description: Returns list of all user accounts. Requires ADMIN role and valid
+        JWT token.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Users retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.UserResponse'
+                  type: array
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get all users
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user account. Requires ADMIN role and valid JWT token.
+      parameters:
+      - description: User data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "400":
+          description: Invalid request format
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: User with this email already exists
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "422":
+          description: Validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                details:
+                  additionalProperties:
+                    type: string
+                  type: object
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create new user
+      tags:
+      - users
+  /api/admin/users/{id}:
+    delete:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: User deleted successfully
+        "401":
+          description: Unauthorized
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Delete user
+      tags:
+      - users
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get user by ID
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Partial update of user fields. Requires ADMIN role. Password field
+        is optional; if provided, must be at least 8 characters.
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Conflict
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "422":
+          description: Validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                details:
+                  additionalProperties:
+                    type: string
+                  type: object
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update user
+      tags:
+      - users
+  /api/admin/users/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: New status
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ToggleStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Enable/disable user account
+      tags:
+      - users
+  /api/admin/users/{user_id}/roles:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: integer
+      - description: Role assignment
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AssignRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Role assigned successfully
+        "400":
+          description: Bad Request
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "409":
+          description: Conflict
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Assign role to user
+      tags:
+      - users
+  /api/admin/users/{user_id}/roles/{role_id}:
+    delete:
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: integer
+      - description: Role ID
+        in: path
+        name: role_id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Role removed successfully
+        "401":
+          description: Unauthorized
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Forbidden
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Remove role from user
+      tags:
+      - users
+  /api/admin/users/roles:
+    get:
+      description: Returns list of all roles that can be assigned to users. Requires
+        ADMIN role and valid JWT token.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Roles retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.RoleDTO'
+                  type: array
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get all available roles
+      tags:
+      - users
+  /api/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user and receive JWT tokens. No authentication required.
+      parameters:
+      - description: Credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Tokens generated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.LoginResponse'
+              type: object
+        "400":
+          description: Invalid request format
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Invalid credentials or account disabled
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "422":
+          description: Validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                details:
+                  additionalProperties:
+                    type: string
+                  type: object
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      summary: User login
+      tags:
+      - auth
+  /api/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Exchange a valid refresh token for a new access/refresh token pair.
+        No BearerAuth header required (token is in request body).
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: New token pair generated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.LoginResponse'
+              type: object
+        "400":
+          description: Invalid request format or missing refresh_token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "401":
+          description: Invalid, expired or revoked refresh token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "422":
+          description: Validation failed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                details:
+                  additionalProperties:
+                    type: string
+                  type: object
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      summary: Refresh JWT tokens
+      tags:
+      - auth
+  /api/organization/tree:
+    get:
+      description: 'Returns complete flat organization structure with departments
+        and employees for graph visualization. Employees include full details: positions,
+        phones, manager references.'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Organization tree retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.OrganizationTreeResponse'
+              type: object
+        "401":
+          description: Missing or invalid JWT token
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "403":
+          description: Insufficient permissions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.BaseResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/response.ErrorInfo'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get organization tree
+      tags:
+      - organization
+securityDefinitions:
+  BearerAuth:
+    description: 'Type "Bearer" followed by a space and JWT token. Example: "Bearer
+      eyJhbGciOiJIUzI1NiIs..."'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
