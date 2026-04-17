@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS employee_phones;
+DROP TABLE IF EXISTS phone_types;
+DROP TABLE IF EXISTS employee_positions;
+DROP TABLE IF EXISTS positions;
+DROP TABLE IF EXISTS employees;
+DROP TABLE IF EXISTS departments;
+DROP TABLE IF EXISTS user_roles;
+DROP TABLE IF EXISTS roles;
+DROP TABLE IF EXISTS users;
