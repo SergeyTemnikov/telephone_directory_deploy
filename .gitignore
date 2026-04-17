@@ -1,0 +1,34 @@
+# Docker
+.docker/
+!docker-compose.yml
+!/.env
+
+# Go
+api/bin/
+api/pkg/
+*.exe
+
+# .NET / Blazor
+web/**/bin/
+web/**/obj/
+web/**/*.user
+web/**/*.lock.json
+
+# Логи и данные
+logs/
+*.sql
+*.bak
+data/
+
+# IDE
+.vscode/
+.idea/
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env.local
+*.secret

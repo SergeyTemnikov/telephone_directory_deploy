@@ -1,0 +1,91 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: phone_directory_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - phone_net
+
+  migrate:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.migrate
+    container_name: phone_directory_migrate
+    environment:
+      - CONFIG_PATH=/app/config/dev.yaml
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+    volumes:
+      - ./api/telephone_directory_api/migrations:/app/migrations:ro
+      - ./api/telephone_directory_api/config:/app/config:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["-command", "up"] 
+    restart: "no"
+    networks:
+      - phone_net
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: phone_directory_api
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    environment:
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - CONFIG_PATH=/app/config/dev.yaml
+      - DATABASE_URL=postgres://${DB_USER}:${DB_PASSWORD}@postgres:5432/${DB_NAME}?sslmode=disable
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ACCESS_TTL=${JWT_ACCESS_TTL}
+      - JWT_REFRESH_TTL=${JWT_REFRESH_TTL}
+      - SERVER_PORT=:8080
+      - ENVIRONMENT=${ENVIRONMENT}
+    ports:
+      - "8080:8080"
+    networks:
+      - phone_net
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: phone_directory_web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "3000:80"
+    networks:
+      - phone_net
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  phone_net:
+    driver: bridge

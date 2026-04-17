@@ -1,0 +1,23 @@
+FROM golang:1.26-alpine AS builder
+WORKDIR /build
+
+COPY telephone_directory_api/go.mod telephone_directory_api/go.sum ./
+RUN go mod download
+
+COPY telephone_directory_api/ .
+
+# Сборка утилиты миграций
+RUN CGO_ENABLED=0 GOOS=linux go build \
+    -ldflags="-w -s" \
+    -o bin/migrate ./cmd/migrate
+
+# Минимальный рантайм
+FROM alpine:3.19
+WORKDIR /app
+RUN apk --no-cache add ca-certificates
+
+COPY --from=builder /build/bin/migrate ./bin/migrate
+COPY telephone_directory_api/migrations/ /app/migrations/
+COPY telephone_directory_api/config/ /app/config/
+
+ENTRYPOINT ["/app/bin/migrate"]
