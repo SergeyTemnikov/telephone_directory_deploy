@@ -1,8 +1,6 @@
-﻿@using PhoneDirectoryBlazor.Models
-@using PhoneDirectoryBlazor.Services.Api
-@using MudBlazor
-@inject IAdminClient AdminClient
+﻿@inject IAdminClient AdminClient
 @inject IEmployeesClient EmployeesClient
+@inject IApiErrorHandler ErrorHandler
 @inject ISnackbar Snackbar
 
 <Modal IsVisible="@IsVisible" IsVisibleChanged="OnIsVisibleChanged">
@@ -10,16 +8,16 @@
         <MudText Typo="Typo.h6">@Title</MudText>
 
         <MudForm @ref="_form" Class="mt-3">
-            <MudTextField @bind-Value="editFullName" Label="ФИО" For="@(() => editFullName)" Required="true" />
-            <MudTextField @bind-Value="editEmail" Label="Email" For="@(() => editEmail)" Required="true" />
-            <MudTextField @bind-Value="editAddress" Label="Адрес" For="@(() => editAddress)" />
-            <MudTextField @bind-Value="editComment" Label="Комментарий" For="@(() => editComment)" />
+            <MudTextField @bind-Value="editFullName" Label="ФИО" Required="true" />
+            <MudTextField @bind-Value="editEmail" Label="Email" Required="true" Type="InputType.Email" />
+            <MudTextField @bind-Value="editAddress" Label="Адрес" HelperText="Минимум 5 символов" />
+            <MudTextField @bind-Value="editComment" Label="Комментарий" MaxLength="150" />
 
             <MudSelect T="int?" Label="Отдел" @bind-Value="selectedDepartmentId" Clearable="true" Searchable="true">
                 <MudSelectItem T="int?" Value="null">— Не указан —</MudSelectItem>
                 @foreach (var d in Departments ?? Enumerable.Empty<DepartmentViewModel>())
                 {
-                    <MudSelectItem T="int?" Value="@d.Id">@d.Name (@d.Id)</MudSelectItem>
+                    <MudSelectItem T="int?" Value="@d.Id">@d.Name</MudSelectItem>
                 }
             </MudSelect>
 
@@ -28,27 +26,36 @@
                 @foreach (var e in Employees ?? Enumerable.Empty<EmployeeViewModel>())
                 {
                     if (Model?.Id != null && e.Id == Model.Id) continue;
-                    <MudSelectItem T="int?" Value="@e.Id">@e.FullName (@e.Id)</MudSelectItem>
+                    <MudSelectItem T="int?" Value="@e.Id">@e.FullName</MudSelectItem>
                 }
             </MudSelect>
 
             <MudSelect T="int?"
-                       Label="Позиции"
+                       @key="@($"{_positions.Count}-{string.Join(",", selectedPositionIds ?? [])}")"
+                       Label="Должности"
                        MultiSelection="true"
                        Searchable="true"
                        ToStringFunc="@(id => GetPositionName(id))"
-                       @bind-SelectedValues="selectedPositionIds">
+                       SelectedValues="selectedPositionIds"
+                       SelectedValuesChanged="OnSelectedPositionsChanged">
                 @foreach (var p in _positions)
                 {
-                    <MudSelectItem T="int?" Value="@p.Id">@p.Name (@p.Id)</MudSelectItem>
+                    <MudSelectItem T="int?" Value="@((int?)p.Id)">@p.Name</MudSelectItem>
                 }
             </MudSelect>
 
-            <MudTextField @bind-Value="phonesText" Label="Телефоны (через запятую)" For="@(() => phonesText)" />
+            <MudTextField @bind-Value="phonesText"
+                          Label="Телефоны (через запятую)"
+                          HelperText="Например: +7 (999) 123-45-67, +7 (495) 000-00-00" />
 
             <div class="d-flex justify-end gap-2 mt-4">
                 <MudButton Variant="Variant.Text" OnClick="Cancel">Отмена</MudButton>
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync" Disabled="@_saving">Сохранить</MudButton>
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           OnClick="SaveAsync"
+                           Disabled="@_saving">
+                    @(_saving ? "Сохранение..." : "Сохранить")
+                </MudButton>
             </div>
         </MudForm>
     </MudPaper>
@@ -69,17 +76,25 @@
     private string editComment = "";
     private int? selectedDepartmentId;
     private int? selectedManagerId;
-
     private IReadOnlyCollection<int?> selectedPositionIds = new HashSet<int?>();
-
     private string phonesText = "";
+
     private bool _saving;
     private List<PositionResponse> _positions = new();
+    private CancellationTokenSource? _cts;
 
-    private string Title => (Model?.Id == null || Model.Id == 0) ? "Создать сотрудника" : "Редактировать сотрудника";
+    private string Title => IsCreateMode ? "Создать сотрудника" : "Редактировать сотрудника";
+    private bool IsCreateMode => Model?.Id == null || Model.Id == 0;
+
+    protected override void OnInitialized()
+    {
+        _cts = new CancellationTokenSource();
+    }
 
     protected override async Task OnParametersSetAsync()
     {
+        await LoadPositions();
+
         editFullName = Model?.FullName ?? string.Empty;
         editEmail = Model?.Email ?? string.Empty;
         editAddress = Model?.Address ?? string.Empty;
@@ -87,22 +102,37 @@
         selectedDepartmentId = Model?.DepartmentId;
         selectedManagerId = Model?.ManagerId;
 
-        if (Model?.Positions != null)
+        phonesText = Model != null ? string.Join(", ", Model.Phones) : string.Empty;
+
+        if (Model?.Id.HasValue == true)
         {
-            var ids = Model.Positions
-                .Select(s => int.TryParse(s, out var id) ? (int?)id : null)
-                .Where(i => i.HasValue)
-                .ToList();
-            selectedPositionIds = new HashSet<int?>(ids);
+            try
+            {
+                var resp = await EmployeesClient.PositionsGetAsync(Model.Id.Value, _cts.Token);
+
+                selectedPositionIds = resp?.Data?
+                    .Where(p => p.Id.HasValue)
+                    .Select(p => (int?)p.Id!.Value)
+                    .ToHashSet()
+                    ?? new HashSet<int?>();
+            }
+            catch
+            {
+                selectedPositionIds = new HashSet<int?>();
+            }
         }
         else
         {
             selectedPositionIds = new HashSet<int?>();
         }
 
-        phonesText = Model != null ? string.Join(", ", Model.Phones) : string.Empty;
+        await InvokeAsync(StateHasChanged);
+    }
 
-        await LoadPositions();
+    private Task OnSelectedPositionsChanged(IEnumerable<int?> values)
+    {
+        selectedPositionIds = values?.ToHashSet() ?? new HashSet<int?>();
+        return Task.CompletedTask;
     }
 
     private async Task LoadPositions()
@@ -118,6 +148,13 @@
         }
     }
 
+    private string GetPositionName(int? id)
+    {
+        if (!id.HasValue) return string.Empty;
+        var position = _positions.FirstOrDefault(p => p.Id == id.Value);
+        return position?.Name ?? $"ID: {id}";
+    }
+
     private async Task SaveAsync()
     {
         await (_form?.ValidateAsync() ?? Task.CompletedTask);
@@ -130,6 +167,8 @@
         }
 
         _saving = true;
+        StateHasChanged();
+
         try
         {
             var phones = phonesText?.Split(',', StringSplitOptions.RemoveEmptyEntries)
@@ -142,7 +181,7 @@
                 .Select(id => id.Value)
                 .ToList();
 
-            if (Model == null || Model.Id == null || Model.Id == 0)
+            if (IsCreateMode)
             {
                 var req = new CreateEmployeeRequest
                 {
@@ -155,9 +194,9 @@
                     Phones = phones,
                     Position_ids = positionIds
                 };
-                await AdminClient.EmployeesPostAsync(req);
+                await AdminClient.EmployeesPostAsync(req, _cts.Token);
             }
-            else
+            else if (Model?.Id.HasValue == true)
             {
                 var employeeId = Model.Id.Value;
 
@@ -170,121 +209,107 @@
                     Department_id = selectedDepartmentId,
                     Manager_id = selectedManagerId
                 };
-                await AdminClient.EmployeesPutAsync(employeeId, updateReq);
+                await AdminClient.EmployeesPutAsync(employeeId, updateReq, _cts.Token);
 
-                try
-                {
-                    var currentPositionsResp = await EmployeesClient.PositionsGetAsync(employeeId);
-                    var currentPositionIds = currentPositionsResp?.Data?
-                        .Select(p => p.Id)
-                        .Where(id => id.HasValue)
-                        .Select(id => id!.Value)
-                        .ToHashSet() ?? new HashSet<int>();
-
-                    var desiredPositionIds = selectedPositionIds
-                        .Where(id => id.HasValue)
-                        .Select(id => id!.Value)
-                        .ToHashSet();
-
-                    var toAdd = desiredPositionIds.Except(currentPositionIds).ToList();
-                    var toRemove = currentPositionIds.Except(desiredPositionIds).ToList();
-
-                    foreach (var posId in toAdd)
-                    {
-                        try { await EmployeesClient.PositionsPutAsync(employeeId, posId); }
-                        catch (ApiException aex) { Snackbar.Add($"Ошибка позиций: {aex.Message}", Severity.Warning); }
-                    }
-
-                    foreach (var posId in toRemove)
-                    {
-                        try { await EmployeesClient.PositionsDeleteAsync(employeeId, posId); }
-                        catch (ApiException aex) { Snackbar.Add($"Ошибка позиций: {aex.Message}", Severity.Warning); }
-                    }
-                }
-                catch (ApiException)
-                {
-                    Snackbar.Add("Не удалось синхронизировать позиции", Severity.Warning);
-                }
-
-                try
-                {
-                    var phonesResp = await EmployeesClient.PhonesAsync(employeeId);
-                    var currentPhones = phonesResp?.Data?
-                        .Where(p => p.Id.HasValue && !string.IsNullOrWhiteSpace(p.Phone_number))
-                        .Select(p => new PhoneInfo { Id = p.Id!.Value, Number = p.Phone_number!.Trim() })
-                        .ToList() ?? new List<PhoneInfo>();
-
-                    var desiredPhones = phones
-                        .Select(p => p.Trim())
-                        .Where(p => !string.IsNullOrWhiteSpace(p))
-                        .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-                    var currentNumbers = currentPhones.Select(p => p.Number).ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-                    var toDelete = currentPhones.Where(cp => !desiredPhones.Contains(cp.Number)).Select(cp => cp.Id).ToList();
-                    foreach (var phoneId in toDelete)
-                    {
-                        try { await AdminClient.PhonesDeleteAsync(phoneId); }
-                        catch (ApiException aex) { Snackbar.Add($"Ошибка телефонов: {aex.Message}", Severity.Warning); }
-                    }
-
-                    var toAddPhones = desiredPhones.Except(currentNumbers).ToList();
-                    foreach (var number in toAddPhones)
-                    {
-                        try
-                        {
-                            var createReq = new CreatePhoneRequest { Employee_id = employeeId, Phone_number = number };
-                            await AdminClient.PhonesPostAsync(createReq);
-                        }
-                        catch (ApiException aex) { Snackbar.Add($"Ошибка телефонов: {aex.Message}", Severity.Warning); }
-                    }
-                }
-                catch (ApiException)
-                {
-                    Snackbar.Add("Не удалось синхронизировать телефоны", Severity.Warning);
-                }
+                await SyncPositionsAsync(employeeId, positionIds);
+                await SyncPhonesAsync(employeeId, phones);
             }
 
-            await OnSaved.InvokeAsync(true);
+            if (IsVisible && OnSaved.HasDelegate)
+                await OnSaved.InvokeAsync(true);
+
             await CloseModalAsync();
         }
-        catch (ApiException aex)
+        catch (ApiException aex) when (IsVisible)
         {
-            Snackbar.Add($"Ошибка API: {aex.Message}", Severity.Error);
+            Snackbar.Add(ErrorHandler.GetErrorMessage(aex), Severity.Error);
         }
-        catch (Exception ex)
+        catch (Exception ex) when (IsVisible)
         {
             Snackbar.Add($"Ошибка: {ex.Message}", Severity.Error);
         }
         finally
         {
             _saving = false;
+            if (IsVisible) StateHasChanged();
         }
     }
 
-    private string GetPositionName(int? id)
+    private async Task SyncPositionsAsync(int employeeId, List<int> desiredPositionIds)
     {
-        if (!id.HasValue) return string.Empty;
+        try
+        {
+            var currentResp = await EmployeesClient.PositionsGetAsync(employeeId, _cts.Token);
+            var currentIds = currentResp?.Data?
+                .Where(p => p.Id.HasValue)
+                .Select(p => p.Id!.Value)
+                .ToHashSet() ?? new HashSet<int>();
 
-        var position = _positions.FirstOrDefault(p => p.Id == id.Value);
-        return position?.Name ?? $"ID: {id}";
+            var desiredSet = new HashSet<int>(desiredPositionIds);
+
+            foreach (var id in desiredSet.Except(currentIds))
+                await EmployeesClient.PositionsPutAsync(employeeId, id, _cts.Token);
+
+            foreach (var id in currentIds.Except(desiredSet))
+                await EmployeesClient.PositionsDeleteAsync(employeeId, id, _cts.Token);
+        }
+        catch
+        {
+            Snackbar.Add("Ошибка синхронизации должностей", Severity.Warning);
+        }
+    }
+
+    private async Task SyncPhonesAsync(int employeeId, List<string> phones)
+    {
+        try
+        {
+            var resp = await EmployeesClient.PhonesAsync(employeeId, _cts.Token);
+            var current = resp?.Data ?? new List<PhoneResponse>();
+
+            var currentNumbers = current.Select(p => p.Phone_number).ToHashSet();
+            var desired = phones.ToHashSet();
+
+            foreach (var p in current.Where(p => !desired.Contains(p.Phone_number)))
+                await AdminClient.PhonesDeleteAsync(p.Id!.Value, _cts.Token);
+
+            foreach (var p in desired.Except(currentNumbers))
+                await AdminClient.PhonesPostAsync(new CreatePhoneRequest
+                {
+                    Employee_id = employeeId,
+                    Phone_number = p
+                }, _cts.Token);
+        }
+        catch
+        {
+            Snackbar.Add("Ошибка синхронизации телефонов", Severity.Warning);
+        }
     }
 
     private async Task Cancel()
     {
-        await OnSaved.InvokeAsync(false);
+        if (OnSaved.HasDelegate)
+            await OnSaved.InvokeAsync(false);
+
         await CloseModalAsync();
     }
 
     private async Task CloseModalAsync()
     {
         IsVisible = false;
-        await IsVisibleChanged.InvokeAsync(IsVisible);
+        if (IsVisibleChanged.HasDelegate)
+            await IsVisibleChanged.InvokeAsync(IsVisible);
     }
 
     private Task OnIsVisibleChanged(bool visible)
     {
-        if (!visible) OnSaved.InvokeAsync(false);
+        if (!visible && OnSaved.HasDelegate)
+            OnSaved.InvokeAsync(false);
+
         return Task.CompletedTask;
+    }
+
+    public void Dispose()
+    {
+        _cts?.Dispose();
     }
 }

@@ -102,6 +102,7 @@ code {
     color: #c02d76;
 }
 
+/* Базовый стиль для стандартных селектов в модалках */
 .std-select {
     display: block;
     width: 100%;
@@ -110,7 +111,7 @@ code {
     margin-bottom: 0.75rem;
     border: 1px solid #cbd5e1;
     border-radius: 4px;
-    background-color: #ffffff; 
+    background-color: #ffffff; /* гарантируем белый фон */
     color: #111827;
     box-shadow: none;
     -webkit-appearance: none;
@@ -118,18 +119,21 @@ code {
     appearance: none;
 }
 
+    /* Множественный select — чуть выше по высоте */
     .std-select[multiple] {
         min-height: 6rem;
         max-height: 12rem;
         overflow: auto;
     }
 
+    /* Фокус */
     .std-select:focus {
         outline: none;
         box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
         border-color: #1b6ec2;
     }
 
+/* Метки */
 .mud-input-label {
     font-size: 0.875rem;
     color: rgba(0,0,0,0.7);

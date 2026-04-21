@@ -186,7 +186,7 @@
     }
 
 
-    private RenderFragment RenderDepartmentRazor(DepartmentNode dept, int level) => @<div class="ladder-department">
+    private RenderFragment RenderDepartmentRazor(DepartmentNode dept, int level) => @<div class="ladder-department level-@level @(dept.IsCollapsed ? "collapsed" : "")">
     <div class="dept-header d-flex align-center justify-space-between">
         <div class="d-flex align-center gap-2">
             <MudText Typo="Typo.h6" Class="dept-header-name">@dept.Name</MudText>
