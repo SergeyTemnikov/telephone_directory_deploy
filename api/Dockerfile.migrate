@@ -6,12 +6,10 @@ RUN go mod download
 
 COPY telephone_directory_api/ .
 
-# Сборка утилиты миграций
 RUN CGO_ENABLED=0 GOOS=linux go build \
     -ldflags="-w -s" \
     -o bin/migrate ./cmd/migrate
 
-# Минимальный рантайм
 FROM alpine:3.19
 WORKDIR /app
 RUN apk --no-cache add ca-certificates

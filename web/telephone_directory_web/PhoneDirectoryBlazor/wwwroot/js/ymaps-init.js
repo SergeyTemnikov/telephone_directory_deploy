@@ -1,6 +1,4 @@
-﻿// wwwroot/js/ymaps-init.js
-
-window._yandexMaps = window._yandexMaps || {};
+﻿window._yandexMaps = window._yandexMaps || {};
 
 /**
  * Инициализация карты Яндекс.Карты API v2.1
@@ -27,11 +25,11 @@ window.initYandexMap = async function (elementId, apiKey, lat = 55.75, lon = 37.
             script.src = `https://api-maps.yandex.ru/2.1/?apikey=${encodeURIComponent(apiKey)}&lang=ru_RU`;
             script.async = true;
             script.onload = () => {
-                console.info("✅ Yandex Maps API v2.1 loaded");
+                console.info("Yandex Maps API v2.1 loaded");
                 resolve();
             };
             script.onerror = (err) => {
-                console.error("❌ Failed to load Yandex Maps API v2.1", err);
+                console.error("Failed to load Yandex Maps API v2.1", err);
                 reject(new Error("Failed to load Yandex Maps API v2.1"));
             };
             document.head.appendChild(script);
@@ -49,12 +47,12 @@ window.initYandexMap = async function (elementId, apiKey, lat = 55.75, lon = 37.
         try {
             window._yandexMaps[elementId].map.destroy();
         } catch (e) {
-            console.warn("⚠️ Error destroying old map:", e);
+            console.warn("Error destroying old map:", e);
         }
         delete window._yandexMaps[elementId];
     }
 
-    // 🔹 Создаём карту: порядок координат [широта, долгота] = [lat, lon]
+    // Создаём карту: порядок координат [широта, долгота] = [lat, lon]
     const map = new ymaps.Map(elementId, {
         center: [lat, lon],
         zoom: zoom,
@@ -68,7 +66,7 @@ window.initYandexMap = async function (elementId, apiKey, lat = 55.75, lon = 37.
         dotNetRef
     };
 
-    console.info(`🗺️ Map initialized for #${elementId}`, { lat, lon, zoom });
+    console.info(`Map initialized for #${elementId}`, { lat, lon, zoom });
     return true;
 };
 
@@ -82,7 +80,7 @@ window.initYandexMap = async function (elementId, apiKey, lat = 55.75, lon = 37.
 window.setYandexMarker = function (elementId, lat, lon, options = {}) {
     const entry = window._yandexMaps[elementId];
     if (!entry || !entry.map) {
-        console.warn(`⚠️ No map found for elementId: ${elementId}`);
+        console.warn(`No map found for elementId: ${elementId}`);
         return false;
     }
 
@@ -93,12 +91,12 @@ window.setYandexMarker = function (elementId, lat, lon, options = {}) {
         try {
             map.geoObjects.remove(entry.marker);
         } catch (e) {
-            console.warn("⚠️ Error removing old marker:", e);
+            console.warn("Error removing old marker:", e);
         }
         entry.marker = null;
     }
 
-    // 🔹 Создаём метку: порядок [lat, lon] для API v2.1!
+    // Создаём метку: порядок [lat, lon] для API v2.1!
     const placemark = new ymaps.Placemark([lat, lon], {
         hintContent: options.hint || options.label || '',
         balloonContent: options.balloon || options.label || ''
@@ -111,7 +109,7 @@ window.setYandexMarker = function (elementId, lat, lon, options = {}) {
     map.geoObjects.add(placemark);
     entry.marker = placemark;
 
-    // 🔹 Обработчик клика по метке
+    // Обработчик клика по метке
     if (options.url || options.onClickPayload || entry.dotNetRef) {
         placemark.events.add('click', function (e) {
             // 1. Открыть URL, если указан
@@ -128,13 +126,13 @@ window.setYandexMarker = function (elementId, lat, lon, options = {}) {
         });
     }
 
-    // 🔹 Центрируем карту и устанавливаем зум при необходимости
+    // Центрируем карту и устанавливаем зум при необходимости
     if (options.zoom) {
         map.setZoom(options.zoom);
     }
     map.setCenter([lat, lon]);
 
-    console.info(`📍 Marker set on #${elementId}`, { lat, lon, options });
+    console.info(`Marker set on #${elementId}`, { lat, lon, options });
     return true;
 };
 
@@ -146,7 +144,7 @@ window.setYandexMarker = function (elementId, lat, lon, options = {}) {
  */
 window.geocodeAddress = async function (address, apiKey) {
     if (!address || !apiKey) {
-        console.error("❌ geocodeAddress: missing address or apiKey");
+        console.error("geocodeAddress: missing address or apiKey");
         return null;
     }
 
@@ -155,7 +153,7 @@ window.geocodeAddress = async function (address, apiKey) {
         const response = await fetch(url);
 
         if (!response.ok) {
-            console.error(`❌ Geocode failed: ${response.status} ${response.statusText}`);
+            console.error(`Geocode failed: ${response.status} ${response.statusText}`);
             return null;
         }
 
@@ -163,22 +161,22 @@ window.geocodeAddress = async function (address, apiKey) {
         const pos = json?.response?.GeoObjectCollection?.featureMember?.[0]?.GeoObject?.Point?.pos;
 
         if (!pos) {
-            console.warn("⚠️ No position found in geocode response");
+            console.warn("No position found in geocode response");
             return null;
         }
 
-        // 🔹 pos = "долгота широта" → парсим в {lat, lon}
+        // pos = "долгота широта" → парсим в {lat, lon}
         const [lon, lat] = pos.split(' ').map(Number);
         if (isNaN(lat) || isNaN(lon)) {
-            console.error("❌ Invalid coordinates:", pos);
+            console.error("Invalid coordinates:", pos);
             return null;
         }
 
-        console.info("✅ Geocode success:", { lat, lon });
+        console.info("Geocode success:", { lat, lon });
         return { lat, lon };
 
     } catch (err) {
-        console.error("❌ geocodeAddress error:", err);
+        console.error("geocodeAddress error:", err);
         return null;
     }
 };
@@ -193,9 +191,9 @@ window.destroyYandexMap = function (elementId) {
 
     try {
         entry.map.destroy();
-        console.info(`🗑️ Map destroyed for #${elementId}`);
+        console.info(`Map destroyed for #${elementId}`);
     } catch (e) {
-        console.warn("⚠️ Error destroying map:", e);
+        console.warn("Error destroying map:", e);
     }
     delete window._yandexMaps[elementId];
 };
